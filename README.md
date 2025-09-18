@@ -1,69 +1,102 @@
-# React + TypeScript + Vite
+# スケジュール調整アプリ
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## 概要
 
-Currently, two official plugins are available:
+- ログインが不要
+- トピックは誰でも作れる
+- トピックには以下の項目がある
+  - タイトル
+  - メッセージ
+  - 日程のリスト
+- トピックには誰でも出欠を回答できる
+- 出欠には以下の項目がある
+  - 名前
+  - 各日程毎に出欠もしくは不透明もしくは欠席
+  - コメント
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 画面
 
-## Expanding the ESLint configuration
+### ホーム
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+新しくトピックを作るための入力フォームがある。
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+その下に、これまでに作成したトピックのリストが表示される。
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### トピック詳細
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+そのトピックに回答された出欠が分かりやすい形で表示される。
+
+その下には、出欠を回答するボタンがある。
+
+### 出欠入力
+
+出欠を入力するフォームがある。
+
+入力完了すると、完了画面へ遷移する。
+
+### 出欠入力完了
+
+特に表示するものはない。
+
+トピック詳細へ遷移するボタンがある。
+
+## ストレージ
+
+LocalStorageを使用する。JSON文字列で保存する。
+
+### トピック
+
+KeyはTopics
+
+サンプルJSON
+
+```json
+{
+  "data": [
+    {
+      "id": "d742bc04-d471-4d73-a7cf-291a869f8502",
+      "title": "テスト",
+      "message": "入力してください。",
+      "items": [
+        {
+          "id": "1e0604a3-406d-4614-b514-bf5f2bccd418",
+          "text": "10/23(金) 13:00～"
+        },
+        {
+          "id": "0cd543d7-6f6e-45ff-bc4b-91129b141932",
+          "text": "10/24(水) 13:00～"
+        }
+      ]
+    }
+  ]
+}
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 出欠
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+KeyはAnswers
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+サンプルJSON
+
+```json
+{
+  "data": [
+    {
+      "topicId": "d742bc04-d471-4d73-a7cf-291a869f8502",
+      "id": "d091ae96-c6fe-494f-9a58-e85ea49822ff",
+      "name": "名無しさん１",
+      "message": "ちょっと通りますよ",
+      "items": [
+        {
+          "id": "1e0604a3-406d-4614-b514-bf5f2bccd418",
+          "answer": 0
+        },
+        {
+          "id": "0cd543d7-6f6e-45ff-bc4b-91129b141932",
+          "answer": 2
+        }
+      ]
+    }
+  ]
+}
 ```
