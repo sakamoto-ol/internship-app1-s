@@ -100,3 +100,11 @@ KeyはAnswers
   ]
 }
 ```
+
+## 技術スタック
+
+Vite + React + TypeScript
+
+React Router v7
+
+React Bootstrap
